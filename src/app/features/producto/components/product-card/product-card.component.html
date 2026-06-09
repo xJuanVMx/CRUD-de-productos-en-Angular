@@ -1,1 +1,9 @@
-<p>product-card works!</p>
+<div class="card" (click)="onEdit()">
+  <div class="card-info">
+    <span class="product-name">{{ product.nombre }}</span>
+    <span class="product-price">${{ product.precio | number:'1.2-2' }}</span>
+  </div>
+  <button class="btn-delete" (click)="onDelete(); $event.stopPropagation()" title="Eliminar">
+    🗑️
+  </button>
+</div>

@@ -1,1 +1,38 @@
-<p>product-form works!</p>
+<div class="form-card">
+  <h2 class="form-title">{{ editingId ? 'Actualizar Producto' : 'Nuevo Producto' }}</h2>
+
+  <div class="field">
+    <label for="nombre">Nombre</label>
+    <input
+      id="nombre"
+      type="text"
+      [(ngModel)]="nombre"
+      placeholder="Nombre del producto"
+    />
+  </div>
+
+  <div class="field">
+    <label for="precio">Precio</label>
+    <input
+      id="precio"
+      type="number"
+      [(ngModel)]="precio"
+      placeholder="0.00"
+      min="0"
+    />
+  </div>
+
+  <button
+    class="btn-primary"
+    [disabled]="!isFormValid()"
+    (click)="onSubmit()">
+    {{ editingId ? 'Actualizar' : 'Crear producto' }}
+  </button>
+
+  <button
+    *ngIf="editingId"
+    class="btn-secondary"
+    (click)="clearForm()">
+    Cancelar
+  </button>
+</div>

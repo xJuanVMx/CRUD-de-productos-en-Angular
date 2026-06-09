@@ -1,1 +1,17 @@
-<p>product-list works!</p>
+<div class="list-container">
+  <h2 class="list-title">Productos ({{ getProducts().length }})</h2>
+
+  <div *ngIf="getProducts().length === 0" class="empty-state">
+    <span class="warning-icon">⚠️</span>
+    <p>No hay productos para mostrar</p>
+  </div>
+
+  <div *ngIf="getProducts().length > 0">
+    <app-product-card
+      *ngFor="let product of getProducts()"
+      [product]="product"
+      (deleteProduct)="onDelete($event)"
+      (editProduct)="onEdit($event)">
+    </app-product-card>
+  </div>
+</div>

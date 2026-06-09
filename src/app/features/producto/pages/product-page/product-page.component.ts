@@ -1,11 +1,20 @@
 import { Component } from '@angular/core';
+import { Product } from '../../modelo/model';
 
 @Component({
   selector: 'app-product-page',
-  standalone: false,
   templateUrl: './product-page.component.html',
-  styleUrl: './product-page.component.css'
+  styleUrls: ['./product-page.component.css'],
+  standalone: false
 })
 export class ProductPageComponent {
+  selectedProduct: Product | null = null;
 
+  onEditProduct(product: Product): void {
+    this.selectedProduct = { ...product };
+  }
+
+  onFormCleared(): void {
+    this.selectedProduct = null;
+  }
 }

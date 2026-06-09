@@ -1,1 +1,14 @@
-<p>product-page works!</p>
+ <div class="page-container">
+  <h1 class="page-title">Gestión de Productos</h1>
+  <div class="layout">
+    <div class="left-panel">
+      <app-product-list (editProduct)="onEditProduct($event)"></app-product-list>
+    </div>
+    <div class="right-panel">
+      <app-product-form
+        [selectedProduct]="selectedProduct"
+        (formCleared)="onFormCleared()">
+      </app-product-form>
+    </div>
+  </div>
+</div>

@@ -4,6 +4,7 @@ import { ProductFormComponent } from './components/product-form/product-form.com
 import { ProductListComponent } from './components/product-list/product-list.component';
 import { ProductCardComponent } from './components/product-card/product-card.component';
 import { ProductPageComponent } from './pages/product-page/product-page.component';
+import { FormsModule } from '@angular/forms';
 
 
 
@@ -15,7 +16,9 @@ import { ProductPageComponent } from './pages/product-page/product-page.componen
     ProductPageComponent
   ],
   imports: [
+    FormsModule,
     CommonModule
-  ]
+  ],
+  exports: [ProductPageComponent]
 })
 export class ProductoModule { }
